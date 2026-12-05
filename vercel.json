@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
   "functions": {
-    "server.ts": {
+    "server.mjs": {
       "includeFiles": "{assets/**,public/**,catalog.json,package.json,postgres-worker.mjs,APACHE-2.0.txt,NOTO-LICENSE.txt}",
       "maxDuration": 300
     }

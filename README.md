@@ -31,7 +31,7 @@ For a four-sticker trial, register an administrator account and a separate test 
 
 ## Vercel and Neon
 
-Import the GitHub repository into Vercel and use Node.js 22 or newer. The Node entry point is `server.ts`. The deployment runs in Frankfurt (`fra1`). Connect a Neon database in the same region and set the pooled `DATABASE_URL` in the Vercel environment. Use separate Neon branches for Preview and Production.
+Import the GitHub repository into Vercel and use Node.js 22 or newer. The Node entry point is `server.mjs`. The deployment runs in Frankfurt (`fra1`). Connect a Neon database in the same region and set the pooled `DATABASE_URL` in the Vercel environment. Use separate Neon branches for Preview and Production.
 
 Set `DEMO_MODE=0`, `PAYMENT_MODE=disabled` and `SECURE_COOKIE=1` for the first preview. To enable Cloudflare generation, set `IMAGE_PROVIDER=cloudflare` and add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as server-side environment variables. Deployments initialize their database schema on startup. Vercel deployments store generated PNGs and their metadata together in Postgres. A clean Neon branch starts with an empty account database.
 

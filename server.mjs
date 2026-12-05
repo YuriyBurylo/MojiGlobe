@@ -455,6 +455,8 @@ export async function handleRequest(req,res){const url=new URL(req.url,'http://l
  if(e.code==='mfa_required')response.code=e.code;
  return json(res,e.status||500,response);
 }}
+export default handleRequest;
+
 if(process.argv.includes('--init-db'))db.close();
 else if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const server=http.createServer(handleRequest);

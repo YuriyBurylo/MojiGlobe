@@ -29,6 +29,14 @@ Cloudflare generates the artwork. The server removes solid backgrounds locally a
 
 For a four-sticker trial, register an administrator account and a separate test account. Run `npm run admin -- grant admin@example.test` with your administrator email, sign back in, then add credits to the test account under **Admin → Users**.
 
+## Vercel and Neon
+
+Import the GitHub repository into Vercel and use Node.js 22 or newer. The Node entry point is `server.ts`. The deployment runs in Frankfurt (`fra1`). Connect a Neon database in the same region and set the pooled `DATABASE_URL` in the Vercel environment. Use separate Neon branches for Preview and Production.
+
+Set `DEMO_MODE=0`, `PAYMENT_MODE=disabled` and `SECURE_COOKIE=1` for the first preview. To enable Cloudflare generation, set `IMAGE_PROVIDER=cloudflare` and add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as server-side environment variables. Deployments initialize their database schema on startup. Vercel deployments store generated PNGs and their metadata together in Postgres. A clean Neon branch starts with an empty account database.
+
+Keep Vercel Authentication enabled for private previews. Published downloads and admin uploads are subject to Vercel's request and response size limits. [Vercel deployment protection](https://vercel.com/docs/deployment-protection) · [Vercel Functions limits](https://vercel.com/docs/functions/limitations)
+
 ## Catalog and administration
 
 The catalog contains 1,000 stickers in 21 collections. The 840 added designs have editable SVGs and localized names. To recreate the compiled PNGs and WebP previews, run `node tools/expand-characters.mjs`. Commercial use still requires a review of the individual artwork and included attributions.

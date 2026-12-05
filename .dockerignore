@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!*.mjs
+!catalog.json
+!*-LICENSE.txt
+!APACHE-2.0.txt
+!assets/
+!assets/**
+!public/
+!public/**
+!tools/
+!tools/backup.mjs
+!tools/admin.mjs
+!tools/sales-report.mjs
+!tools/migrate-postgres.mjs

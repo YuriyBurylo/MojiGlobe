@@ -1,0 +1,9 @@
+.env
+data/
+data-*/
+node_modules/
+mobile/**/build/
+mobile/**/.gradle/
+mobile/**/local.properties
+mobile/**/*.xcodeproj/
+mobile/ios/Info.plist

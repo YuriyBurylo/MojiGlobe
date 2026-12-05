@@ -1,0 +1,29 @@
+{
+  "name": "mojiglobe",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "sales": "node --env-file-if-exists=.env tools/sales-report.mjs",
+    "admin": "node --env-file-if-exists=.env tools/admin.mjs",
+    "backup": "node --env-file-if-exists=.env tools/backup.mjs",
+    "migrate:postgres": "node --env-file-if-exists=.env tools/migrate-postgres.mjs",
+    "test:browser": "node tests/browser-acceptance.mjs",
+    "preview:local": "node tools/preview-local.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "selfsigned": "^5.5.0",
+    "smtp-server": "^3.21.9"
+  }
+}

@@ -1,0 +1,14 @@
+plugins {
+    id 'com.android.application' version '9.5.0'
+}
+android {
+    namespace 'app.mojiglobe.stickers'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.mojiglobe.stickers'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+    }
+}

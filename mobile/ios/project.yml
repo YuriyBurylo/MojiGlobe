@@ -1,0 +1,21 @@
+name: MojiGlobeStickers
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MojiGlobeStickers:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.mojiglobe.stickers
+        SWIFT_VERSION: "5.0"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: MojiGlobe Stickers
+        UILaunchScreen: {}
+        LSApplicationQueriesSchemes:
+          - whatsapp

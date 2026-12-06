@@ -1,5 +1,11 @@
 # MojiGlobe v0.7.0
 
+## Legal documents
+
+The public offer is available at `/terms` and the privacy policy at `/privacy`, in Ukrainian, with the provider's contact details. Both pages support anonymous GET and HEAD requests. The homepage, account dialog, AI Studio and public collection/business pages link to the legal information. These pages do not activate payments or change the configured AI provider.
+
+The legal HTML in `public/legal/` is included in the Vercel deployment. Keep its revision date, privacy practices and provider details aligned with the service when changing integrations, retention or payment features.
+
 ## Run locally
 
 With Node.js 22.13 or newer, run `npm ci`, then `npm start` in this directory. Open [MojiGlobe locally](http://localhost:3000). The default is a loopback-only demo with sample generation and simulated purchases. PNG and WebP processing use the bundled sharp binaries. Before upgrading an existing installation, back up the configured `DATA_DIR` and stop the previous process. Run `npm test` to verify the application.

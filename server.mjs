@@ -212,6 +212,11 @@ function stickerSource(viewer, scope, id, { premium = false, page = 1 } = {}) {
 }
 const exportLicenses = () => ['NOTO-LICENSE.txt','APACHE-2.0.txt'].map(name=>({name,bytes:readFileSync(join(root,name))}));
 export async function handleRequest(req,res){const url=new URL(req.url,'http://localhost'), p=url.pathname,m=req.method;res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');try{
+ if((m==='GET'||m==='HEAD')&&(p==='/privacy'||p==='/terms')){
+  const content=readFileSync(join(root,'public','legal',p==='/privacy'?'privacy.html':'terms.html'));
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=0, must-revalidate','Content-Length':content.length,'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"});
+  return res.end(m==='HEAD'?undefined:content);
+ }
  if(hosted&&Date.now()-lastRecovery>=60_000)recoverJobs();
  if(hosted)catalog=mergedCatalog(db,baseCatalog);
  if(!indexable||p.startsWith('/api/')||p.startsWith('/admin'))res.setHeader('X-Robots-Tag','noindex, nofollow');

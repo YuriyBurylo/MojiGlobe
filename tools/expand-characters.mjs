@@ -236,10 +236,12 @@ const previews = join(root,'assets','previews');
 await mkdir(artwork,{recursive:true});
 await mkdir(previews,{recursive:true});
 catalog.items = catalog.items.filter(item=>!item.id.startsWith('moji-character-'));
-catalog.fingerprints = {};
+catalog.fingerprints = Object.fromEntries(
+  Object.entries(catalog.fingerprints ?? {}).filter(([id]) => !id.startsWith('moji-character-')),
+);
 for (const collection of catalog.collections) {
+  if (!Object.hasOwn(themes,collection.id)) continue;
   const theme = themes[collection.id];
-  if (!theme) throw Error('Missing character for '+collection.id);
   for (const [index,expression] of expressions.entries()) {
     const [kind,en,uk,ru] = expression;
     const id = `moji-character-${collection.id}-${kind}`;

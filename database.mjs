@@ -2,11 +2,12 @@ import { DatabaseSync } from 'node:sqlite';
 import { MessageChannel, Worker, receiveMessageOnPort } from 'node:worker_threads';
 
 function postgresSQL(sql) {
+  sql = sql.trimStart();
   if (/^PRAGMA (journal_mode|busy_timeout)/i.test(sql)) {
     sql = sql.replace(/^PRAGMA (?:journal_mode|busy_timeout)[^;]*;?\s*/i,'');
   }
   const columns = sql.match(/^PRAGMA table_info\(([a-z_]+)\)$/i);
-  if (columns) return `SELECT column_name AS name FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='${columns[1]}'`;
+  if (columns) return `SELECT column_name AS name, data_type AS postgres_type FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='${columns[1]}'`;
   if (sql.includes('sqlite_master')) {
     sql = 'SELECT 1 FROM information_schema.tables WHERE table_schema=current_schema() AND table_name=' + sql.split(/\bname\s*=\s*/i).at(-1);
   }

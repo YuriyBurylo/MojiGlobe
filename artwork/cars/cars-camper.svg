@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".82" y2="1">
+      <stop stop-color="#ffdda7"/>
+      <stop offset="1" stop-color="#e9a072"/>
+    </linearGradient>
+  </defs>
+  <path d="M58 80q3-13 16-13h69q13 0 17 13Z" fill="#a989ce" stroke="#292440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 149V92q0-13 16-13h116q17 0 26 14l22 31l14 4q10 4 10 17v10q0 10-12 10H42q-13 0-13-16Z" fill="url(#paint)" stroke="#292440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 90h43v36H44Zm54 0h37v36H98Zm48 0h13q15 0 21 13l14 23h-48Z" fill="#bce8fc" stroke="#292440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 131q31-8 59 4q22 9 55 4q44-8 77 2l9 11H29Z" fill="#ba79bd" stroke="#292440" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M113 134h11" fill="none" stroke="#695784" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="212" y="138" width="17" height="10" rx="5" fill="#fff2ab" stroke="#292440" stroke-width="3.5"/>
+  <rect x="31" y="135" width="17" height="10" rx="5" fill="#ffae96" stroke="#292440" stroke-width="3.5"/>
+  <ellipse cx="65" cy="163" rx="19" ry="19" fill="#453e62" stroke="#292440" stroke-width="5"/>
+  <ellipse cx="65" cy="163" rx="10.829999999999998" ry="10.829999999999998" fill="#ffdcbf" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="65" cy="163" rx="3.42" ry="3.42" fill="#f7edff" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="193" cy="163" rx="19" ry="19" fill="#453e62" stroke="#292440" stroke-width="5"/>
+  <ellipse cx="193" cy="163" rx="10.829999999999998" ry="10.829999999999998" fill="#ffdcbf" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="193" cy="163" rx="3.42" ry="3.42" fill="#f7edff" stroke="#292440" stroke-width="0"/>
+  <path d="M197 56q3 10 13 13q-10 3 -13 13q-3 -10 -13 -13q10 -3 13 -13Z" fill="#ffcb8c" stroke="#292440" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

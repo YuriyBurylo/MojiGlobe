@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".82" y2="1">
+      <stop stop-color="#ffe1a5"/>
+      <stop offset="1" stop-color="#e99b67"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#paint)" fill-rule="evenodd" stroke="#292440" stroke-width="6" d="M128 48a80 80 0 1 1 0 160a80 80 0 1 1 0-160m0 57a23 23 0 1 0 0 46a23 23 0 1 0 0-46Z"/>
+  <path fill="#f58db3" fill-rule="evenodd" stroke="#292440" stroke-width="4" stroke-linejoin="round" d="M56 113q7-55 72-58q60-2 72 50q13 37-3 52q-8 9-16-1q-8-14-17-1q-11 19-24 10q-12-8-23 1q-18 15-29-8q-6-11-16 0q-15 10-19-7q-5-12 3-38Zm72-13a27 27 0 1 0 0 54a27 27 0 1 0 0-54Z"/>
+  <g transform="translate(87 96) rotate(-35)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#fff0ad" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(106 78) rotate(-60)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#fff4ef" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(148 79) rotate(-35)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#baf7e7" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(166 97) rotate(27)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#fff0ad" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(182 119) rotate(58)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#fff4ef" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(73 123) rotate(70)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#baf7e7" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(169 141) rotate(-10)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#ffd9ad" stroke="#292440" stroke-width="0"/>
+  </g>
+  <g transform="translate(96 147) rotate(22)">
+  <rect x="-4" y="-1.8" width="8" height="3.6" rx="1.8" fill="#fff4ef" stroke="#292440" stroke-width="0"/>
+  </g>
+  <ellipse cx="109" cy="181" rx="5.5" ry="8" fill="#292440" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="110.6" cy="178.5" rx="1.7" ry="1.7" fill="#fff8ee" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="147" cy="181" rx="5.5" ry="8" fill="#292440" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="148.6" cy="178.5" rx="1.7" ry="1.7" fill="#fff8ee" stroke="#292440" stroke-width="0"/>
+  <path d="M118 188q10 13 20 0" fill="none" stroke="#292440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 66q3 7 10 10q-7 3 -10 10q-3 -7 -10 -10q7 -3 10 -10Z" fill="#ffb6cc" stroke="#292440" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

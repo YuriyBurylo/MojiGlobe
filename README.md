@@ -39,7 +39,7 @@ Keep Vercel Authentication enabled for private previews. Published downloads and
 
 ## Catalog and administration
 
-The catalog contains 1,000 stickers in 21 collections. The 840 added designs have editable SVGs and localized names. To recreate the compiled PNGs and WebP previews, run `node tools/expand-characters.mjs`. Commercial use still requires a review of the individual artwork and included attributions.
+The catalog contains 1,036 stickers in 24 collections. Animals, Cars, and Food & Drinks each contain eight Free and four Premium stickers. Their editable SVGs are in `artwork/`. To rebuild the 840 character stickers and their WebP previews, run `node tools/expand-characters.mjs`. Commercial use still requires a review of the individual artwork and included attributions.
 
 Open **Admin → Catalog → Bulk import**. Drop PNG, WebP or ZIP files, then choose a collection, layout and background tolerance. Check the preview, review similar images, edit names and access per sticker, and explicitly publish the selected items. Reverting an import withdraws the batch from catalog and downloads. The sticker list also supports changing collection, visibility, access or names in bulk. **Dashboard → Administrator test credits** is available in demo only. Customers can see credit history in **Account settings**. Interrupted jobs restore their reservation once and leave existing provider charges for reconciliation.
 
@@ -106,25 +106,30 @@ Default local demo: `DEMO_MODE=1`, `PAYMENT_MODE=demo` (or unset). No money chan
 
 Nine one-time SKUs: 30-day and 365-day Premium, 10/25/50/100/250-credit packs, AI Plus and Creator Pro 30-day bundles. Credits in bundles are granted once per purchase, not recurring monthly. Creator Pro does not yet grant a distinct commercial license. Displayed UAH prices are illustrative fixed prices in `payments.mjs`, not FX conversions. Set and review actual pricing before going live; all checkout amounts are server-controlled and frozen in the database when the order is created.
 
-### Live merchant configuration (NOT VERIFIED WITH LIQPAY)
-After merchant approval and a private HTTPS deployment, configure a **fresh** database and:
+### LiqPay sandbox and live checkout
+
+Start with a separate SQLite directory or PostgreSQL database and a public HTTPS test origin. Set the server environment for sandbox checkout.
 
 ```dotenv
 DEMO_MODE=0
-PAYMENT_MODE=liqpay
-DATA_DIR=./data-live
-PUBLIC_BASE_URL=https://YOUR-APP-DOMAIN
+PAYMENT_MODE=liqpay-sandbox
+DATA_DIR=./data-liqpay-sandbox
+PUBLIC_BASE_URL=https://your-test-host.example
 SECURE_COOKIE=1
-LIQPAY_PUBLIC_KEY=YOUR_PUBLIC_KEY
-LIQPAY_PRIVATE_KEY=YOUR_PRIVATE_KEY
-OPENAI_API_KEY=YOUR_OWN_KEY
+LIQPAY_PUBLIC_KEY=sandbox_YOUR_PUBLIC_KEY
+LIQPAY_PRIVATE_KEY=sandbox_YOUR_PRIVATE_KEY
 ```
-Do not expose `.env`, keys, or the database. Terminate HTTPS at a trusted reverse proxy; preserve Host. Set PUBLIC_BASE_URL to the exact HTTPS origin, no trailing slash. Checkout posts version 7 `data` and SHA3-256 `signature` to `https://www.liqpay.ua/api/3/checkout`; callbacks arrive at `/api/payments/liqpay/callback` as URL-encoded form data. The browser return redirects to purchase history and never confirms payment. Only a valid signed callback with matching merchant, order, amount, currency and payment ID can grant access. Pending, failed, unsigned, or mismatched callbacks cannot grant access. Success replays and repeated provider IDs cannot grant twice. Renewal extends from the later of current expiry and now. Production checkout uses real UAH payments; the bank controls conversion for foreign cards. Do not test using real money without explicit authorization. The HTTP tests use fake credentials and locally generated notifications, never contact LiqPay. `PAYMENT_MODE=disabled` enables live AI without checkout.
 
-Official documentation: https://www.liqpay.ua/doc/api/internet_acquiring/checkout and https://www.liqpay.ua/doc/api/callback . Confirm API version/signature and callback payload against your approved merchant configuration before launch. No actual external provider transaction or status request has been tested. Sandbox mode is not implemented. Pending orders require manual reconciliation against the merchant dashboard; the Refresh button fetches only local status. Signed reversal/refund notifications matching the original order amount are flagged for review; partial refunds, chargebacks, cancellation, credit clawback, accounting and fiscal receipts need manual handling or future implementation. Do not rely on this prototype for unattended production payment operations.
+Set `PUBLIC_BASE_URL` to the exact HTTPS origin without a trailing slash. Keep both keys in server environment variables. LiqPay must be able to send the signed form POST to `/api/payments/liqpay/callback` even if you restrict access to the rest of the staging site. Use LiqPay's test cards to exercise a success and a decline, then check the order and credit balance in Purchase history. [LiqPay test cards](https://www.liqpay.ua/en/doc/api/testing)
+
+After merchant approval and sandbox acceptance, configure `PAYMENT_MODE=liqpay` on the production HTTPS origin with the approved live keys and a separate live database. `PAYMENT_MODE=disabled` disables checkout. Demo, sandbox, and live databases have separate environment markers.
+
+Checkout uses LiqPay v7 with a signed hosted payment form. A verified callback or server-side status lookup confirms the merchant, order, UAH amount and payment ID before credits or Premium are granted. Both paths share the same transaction, so repeated confirmations grant access once. Purchase history checks a pending order on return from LiqPay and offers **Check payment** for pending and failed orders. Administrators can check any LiqPay order from **Admin → Payments**. [LiqPay Checkout](https://www.liqpay.ua/en/doc/api/internet_acquiring/checkout) · [Payment status API](https://www.liqpay.ua/en/doc/api/information/status_payment)
+
+Full reversals are flagged for review. Use the merchant dashboard to reconcile refunds and settlement. Tests exercise checkout, callbacks and status lookup with simulated provider responses.
 
 ### Sales report
-Run `npm run sales` against the configured database after starting the app. It groups gross order totals by payment mode, currency and status, and lists up to 100 pending live/review orders. Demo revenue is not real; paid gross totals exclude fees and taxes and are not bank settlement records. No browser admin dashboard yet.
+Run `npm run sales` for gross order totals by mode, currency and status. Only paid live LiqPay orders count toward confirmed gross revenue. Use the LiqPay register for settlement, fees and accounting.
 
 ## v0.4 — administration and languages
 

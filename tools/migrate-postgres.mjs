@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from '../database.mjs';
+import { paymentEnvironment } from '../payments.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const data = process.env.DATA_DIR || join(root,'data');
@@ -25,9 +26,9 @@ try {
     throw Error('Wait for pending generation jobs to finish or recover before migrating');
   }
   const mode = tables.includes('payment_meta') ? old.prepare("SELECT value FROM payment_meta WHERE key='environment'").get()?.value : undefined;
-  const expected = process.env.DEMO_MODE==='0'?'live':'demo';
-  if (mode && mode!==expected) throw Error('Source and destination demo/live modes differ');
-  if (!mode && expected==='live') throw Error('The SQLite source has no verified live environment marker');
+  const expected = paymentEnvironment(process.env.PAYMENT_MODE,process.env.DEMO_MODE!=='0');
+  if (mode && mode!==expected) throw Error('Source and destination payment environments differ');
+  if (!mode && expected!=='demo') throw Error('The SQLite source has no verified payment environment marker');
   for (const {id} of old.prepare('SELECT id FROM images').iterate()) {
     if (!/^[a-f0-9-]{36}$/.test(id) || !existsSync(join(data,id+'.png'))) throw Error('Source image file is missing or invalid: '+id);
   }

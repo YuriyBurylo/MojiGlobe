@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".82" y2="1">
+      <stop stop-color="#ffe7a1"/>
+      <stop offset="1" stop-color="#f9ad5c"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-8 128 128)">
+  <path d="M59 65q70-28 138 0q12 5 10 19q-1 9-11 12l-60 105q-8 16-16 0L60 96q-12-4-12-16q0-11 11-15Z" fill="url(#paint)" stroke="#292440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67 90q61-19 122 0l-20 31v17q-6 12-12 1l-5 22q-6 12-14 0l-10 30Z" fill="#ffe78e" stroke="#292440" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 90q63-20 128 0" fill="none" stroke="#ca6a61" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="96" cy="112" rx="9" ry="9" fill="#e76871" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="146" cy="104" rx="11" ry="11" fill="#e76871" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="157" cy="134" rx="8" ry="8" fill="#e76871" stroke="#292440" stroke-width="3"/>
+  <path d="m114 103 4-7m64 4-6 8m-65 53-5-8" fill="none" stroke="#70b282" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="109" cy="136" rx="5.5" ry="8" fill="#292440" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="110.6" cy="133.5" rx="1.7" ry="1.7" fill="#fff8ee" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="135" cy="136" rx="5.5" ry="8" fill="#292440" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="136.6" cy="133.5" rx="1.7" ry="1.7" fill="#fff8ee" stroke="#292440" stroke-width="0"/>
+  <path d="M112 148q10 13 20 0" fill="none" stroke="#292440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="99" cy="148" rx="9" ry="4.5" fill="#e55f8a75" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="145" cy="148" rx="9" ry="4.5" fill="#e55f8a75" stroke="#292440" stroke-width="0"/>
+  </g>
+  <path d="M198 121q3 9 12 12q-9 3 -12 12q-3 -9 -12 -12q9 -3 12 -12Z" fill="#ffcf65" stroke="#292440" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

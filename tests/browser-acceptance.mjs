@@ -188,8 +188,18 @@ try {
   const context = await browser.newContext();
   const page = await visit(context);
   const catalog = await api(page, '/api/catalog');
-  assert.equal(catalog.collections.length, 21);
-  assert.ok(catalog.items.length >= 1000);
+  assert.equal(catalog.collections.length, 24);
+  assert.equal(catalog.items.length, 1036);
+  for (const [collection, firstSticker] of [
+    ['Animals', 'Curious Cat'],
+    ['Cars', 'City Hatchback'],
+    ['Food & Drinks', 'Pizza Slice'],
+  ]) {
+    await page.locator('#collectionsgrid').getByRole('button', { name: new RegExp(collection) }).click();
+    await page.locator('#items').getByRole('heading', { name: firstSticker, exact: true }).waitFor();
+    assert.equal(await page.locator('#items .item').count(), 12);
+    await page.locator('#items').getByRole('img', { name: firstSticker, exact: true }).evaluate(image => image.decode());
+  }
   const mobile = await browser.newContext({ ...devices['Pixel 7'] });
   await mobile.addInitScript(() => {
     let text;

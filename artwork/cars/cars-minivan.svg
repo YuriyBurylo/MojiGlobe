@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".82" y2="1">
+      <stop stop-color="#b9f0ef"/>
+      <stop offset="1" stop-color="#64b7cb"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 150V92q0-15 15-15h106q15 0 25 14l24 31l15 6q12 5 12 17v11q0 10-13 10H44q-12 0-12-16Z" fill="url(#paint)" stroke="#292440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 91h42v35H45Zm52 0h40v35H97Zm50 0h8q11 0 19 12l16 23h-43Z" fill="#bce8fc" stroke="#292440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M98 137h12m51 0h13m-26-6v20" fill="none" stroke="#3d7192" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="206" y="138" width="17" height="10" rx="5" fill="#fff2ab" stroke="#292440" stroke-width="3.5"/>
+  <rect x="34" y="135" width="17" height="10" rx="5" fill="#ff9b9a" stroke="#292440" stroke-width="3.5"/>
+  <ellipse cx="65" cy="163" rx="19" ry="19" fill="#453e62" stroke="#292440" stroke-width="5"/>
+  <ellipse cx="65" cy="163" rx="10.829999999999998" ry="10.829999999999998" fill="#c4ebef" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="65" cy="163" rx="3.42" ry="3.42" fill="#f7edff" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="190" cy="163" rx="19" ry="19" fill="#453e62" stroke="#292440" stroke-width="5"/>
+  <ellipse cx="190" cy="163" rx="10.829999999999998" ry="10.829999999999998" fill="#c4ebef" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="190" cy="163" rx="3.42" ry="3.42" fill="#f7edff" stroke="#292440" stroke-width="0"/>
+  <path d="M198 66q3 7 10 10q-7 3 -10 10q-3 -7 -10 -10q7 -3 10 -10Z" fill="#aaf2db" stroke="#292440" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

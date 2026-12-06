@@ -125,6 +125,24 @@
       "name": "Science & Education",
       "icon": "🔬",
       "description": "Curiosity, discovery & learning"
+    },
+    {
+      "id": "animals",
+      "name": "Animals",
+      "icon": "🐾",
+      "description": "Playful pets and wild animal friends"
+    },
+    {
+      "id": "cars",
+      "name": "Cars",
+      "icon": "🚗",
+      "description": "City cars, classics and track racers"
+    },
+    {
+      "id": "food-drinks",
+      "name": "Food & Drinks",
+      "icon": "🍕",
+      "description": "Tasty bites, sweet treats and favorite drinks"
     }
   ],
   "items": [
@@ -12327,6 +12345,474 @@
       "premium": true,
       "source": "MojiGlobe original character",
       "preview": "/preview/moji-character-science-phew.webp"
+    },
+    {
+      "id": "animals-cat",
+      "name": "Curious Cat",
+      "names": {
+        "en": "Curious Cat",
+        "uk": "Допитливий кіт",
+        "ru": "Любопытный кот"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-cat.webp"
+    },
+    {
+      "id": "animals-dog",
+      "name": "Happy Dog",
+      "names": {
+        "en": "Happy Dog",
+        "uk": "Веселий пес",
+        "ru": "Весёлый пёс"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-dog.webp"
+    },
+    {
+      "id": "animals-fox",
+      "name": "Clever Fox",
+      "names": {
+        "en": "Clever Fox",
+        "uk": "Хитра лисиця",
+        "ru": "Хитрая лиса"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-fox.webp"
+    },
+    {
+      "id": "animals-rabbit",
+      "name": "Bunny",
+      "names": {
+        "en": "Bunny",
+        "uk": "Кролик",
+        "ru": "Кролик"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-rabbit.webp"
+    },
+    {
+      "id": "animals-frog",
+      "name": "Little Frog",
+      "names": {
+        "en": "Little Frog",
+        "uk": "Жабеня",
+        "ru": "Лягушонок"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-frog.webp"
+    },
+    {
+      "id": "animals-panda",
+      "name": "Panda Hug",
+      "names": {
+        "en": "Panda Hug",
+        "uk": "Обійми панди",
+        "ru": "Объятия панды"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-panda.webp"
+    },
+    {
+      "id": "animals-penguin",
+      "name": "Little Penguin",
+      "names": {
+        "en": "Little Penguin",
+        "uk": "Пінгвіненя",
+        "ru": "Пингвинёнок"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-penguin.webp"
+    },
+    {
+      "id": "animals-owl",
+      "name": "Night Owl",
+      "names": {
+        "en": "Night Owl",
+        "uk": "Нічна сова",
+        "ru": "Ночная сова"
+      },
+      "category": "animals",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-owl.webp"
+    },
+    {
+      "id": "animals-tiger",
+      "name": "Tiny Tiger",
+      "names": {
+        "en": "Tiny Tiger",
+        "uk": "Тигреня",
+        "ru": "Тигрёнок"
+      },
+      "category": "animals",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-tiger.webp"
+    },
+    {
+      "id": "animals-koala",
+      "name": "Koala Cuddle",
+      "names": {
+        "en": "Koala Cuddle",
+        "uk": "Обійми коали",
+        "ru": "Объятия коалы"
+      },
+      "category": "animals",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-koala.webp"
+    },
+    {
+      "id": "animals-elephant",
+      "name": "Baby Elephant",
+      "names": {
+        "en": "Baby Elephant",
+        "uk": "Слоненя",
+        "ru": "Слонёнок"
+      },
+      "category": "animals",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-elephant.webp"
+    },
+    {
+      "id": "animals-octopus",
+      "name": "Friendly Octopus",
+      "names": {
+        "en": "Friendly Octopus",
+        "uk": "Привітний восьминіг",
+        "ru": "Дружелюбный осьминог"
+      },
+      "category": "animals",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/animals-octopus.webp"
+    },
+    {
+      "id": "cars-hatchback",
+      "name": "City Hatchback",
+      "names": {
+        "en": "City Hatchback",
+        "uk": "Міський хетчбек",
+        "ru": "Городской хетчбэк"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-hatchback.webp"
+    },
+    {
+      "id": "cars-sports-coupe",
+      "name": "Sports Coupe",
+      "names": {
+        "en": "Sports Coupe",
+        "uk": "Спортивне купе",
+        "ru": "Спортивное купе"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-sports-coupe.webp"
+    },
+    {
+      "id": "cars-taxi",
+      "name": "Yellow Taxi",
+      "names": {
+        "en": "Yellow Taxi",
+        "uk": "Жовте таксі",
+        "ru": "Жёлтое такси"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-taxi.webp"
+    },
+    {
+      "id": "cars-electric",
+      "name": "Electric Car",
+      "names": {
+        "en": "Electric Car",
+        "uk": "Електромобіль",
+        "ru": "Электромобиль"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-electric.webp"
+    },
+    {
+      "id": "cars-suv",
+      "name": "Trail SUV",
+      "names": {
+        "en": "Trail SUV",
+        "uk": "Позашляховик",
+        "ru": "Внедорожник"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-suv.webp"
+    },
+    {
+      "id": "cars-convertible",
+      "name": "Top Down Convertible",
+      "names": {
+        "en": "Top Down Convertible",
+        "uk": "Кабріолет",
+        "ru": "Кабриолет"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-convertible.webp"
+    },
+    {
+      "id": "cars-pickup",
+      "name": "Pickup Truck",
+      "names": {
+        "en": "Pickup Truck",
+        "uk": "Пікап",
+        "ru": "Пикап"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-pickup.webp"
+    },
+    {
+      "id": "cars-rally",
+      "name": "Rally Car",
+      "names": {
+        "en": "Rally Car",
+        "uk": "Ралійний автомобіль",
+        "ru": "Раллийный автомобиль"
+      },
+      "category": "cars",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-rally.webp"
+    },
+    {
+      "id": "cars-minivan",
+      "name": "Family Minivan",
+      "names": {
+        "en": "Family Minivan",
+        "uk": "Сімейний мінівен",
+        "ru": "Семейный минивэн"
+      },
+      "category": "cars",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-minivan.webp"
+    },
+    {
+      "id": "cars-classic",
+      "name": "Vintage Coupe",
+      "names": {
+        "en": "Vintage Coupe",
+        "uk": "Ретрокупе",
+        "ru": "Ретрокупе"
+      },
+      "category": "cars",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-classic.webp"
+    },
+    {
+      "id": "cars-race-car",
+      "name": "Track Racer",
+      "names": {
+        "en": "Track Racer",
+        "uk": "Болід",
+        "ru": "Болид"
+      },
+      "category": "cars",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-race-car.webp"
+    },
+    {
+      "id": "cars-camper",
+      "name": "Camper Van",
+      "names": {
+        "en": "Camper Van",
+        "uk": "Кемпер",
+        "ru": "Кемпер"
+      },
+      "category": "cars",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/cars-camper.webp"
+    },
+    {
+      "id": "food-drinks-pizza",
+      "name": "Pizza Slice",
+      "names": {
+        "en": "Pizza Slice",
+        "uk": "Шматок піци",
+        "ru": "Кусочек пиццы"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-pizza.webp"
+    },
+    {
+      "id": "food-drinks-burger",
+      "name": "Cheeseburger",
+      "names": {
+        "en": "Cheeseburger",
+        "uk": "Чизбургер",
+        "ru": "Чизбургер"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-burger.webp"
+    },
+    {
+      "id": "food-drinks-fries",
+      "name": "Golden Fries",
+      "names": {
+        "en": "Golden Fries",
+        "uk": "Хрустка картопля фрі",
+        "ru": "Хрустящая картошка фри"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-fries.webp"
+    },
+    {
+      "id": "food-drinks-doughnut",
+      "name": "Strawberry Doughnut",
+      "names": {
+        "en": "Strawberry Doughnut",
+        "uk": "Полуничний пончик",
+        "ru": "Клубничный пончик"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-doughnut.webp"
+    },
+    {
+      "id": "food-drinks-taco",
+      "name": "Crunchy Taco",
+      "names": {
+        "en": "Crunchy Taco",
+        "uk": "Хрустке тако",
+        "ru": "Хрустящий тако"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-taco.webp"
+    },
+    {
+      "id": "food-drinks-sushi",
+      "name": "Salmon Sushi",
+      "names": {
+        "en": "Salmon Sushi",
+        "uk": "Суші з лососем",
+        "ru": "Суши с лососем"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-sushi.webp"
+    },
+    {
+      "id": "food-drinks-ramen",
+      "name": "Ramen Bowl",
+      "names": {
+        "en": "Ramen Bowl",
+        "uk": "Миска рамену",
+        "ru": "Миска рамена"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-ramen.webp"
+    },
+    {
+      "id": "food-drinks-coffee",
+      "name": "Coffee Break",
+      "names": {
+        "en": "Coffee Break",
+        "uk": "Кава на перерві",
+        "ru": "Кофе на перерыве"
+      },
+      "category": "food-drinks",
+      "premium": false,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-coffee.webp"
+    },
+    {
+      "id": "food-drinks-cupcake",
+      "name": "Confetti Cupcake",
+      "names": {
+        "en": "Confetti Cupcake",
+        "uk": "Капкейк з посипкою",
+        "ru": "Капкейк с посыпкой"
+      },
+      "category": "food-drinks",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-cupcake.webp"
+    },
+    {
+      "id": "food-drinks-bubble-tea",
+      "name": "Bubble Tea",
+      "names": {
+        "en": "Bubble Tea",
+        "uk": "Бабл-ті",
+        "ru": "Бабл-ти"
+      },
+      "category": "food-drinks",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-bubble-tea.webp"
+    },
+    {
+      "id": "food-drinks-lemonade",
+      "name": "Fresh Lemonade",
+      "names": {
+        "en": "Fresh Lemonade",
+        "uk": "Свіжий лимонад",
+        "ru": "Свежий лимонад"
+      },
+      "category": "food-drinks",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-lemonade.webp"
+    },
+    {
+      "id": "food-drinks-ice-cream",
+      "name": "Ice Cream Cone",
+      "names": {
+        "en": "Ice Cream Cone",
+        "uk": "Морозиво в ріжку",
+        "ru": "Мороженое в рожке"
+      },
+      "category": "food-drinks",
+      "premium": true,
+      "source": "MojiGlobe original illustration",
+      "preview": "/preview/food-drinks-ice-cream.webp"
     }
   ],
   "fingerprints": {
@@ -15689,6 +16175,150 @@
     "moji-character-science-phew": {
       "fingerprint": "25295963003da67c053dca66e1acafbfb5f23db8123b6abe589a19433d7f444f",
       "appearance": "0000000033393780050408200000000010121020b3cfa6ff354549800000000045574f9f84a995ff68917fdf21282e3e050408200909104007070c3000000000"
+    },
+    "animals-cat": {
+      "fingerprint": "be49b3b1fec1f7b26f207318e3361b0c25547b9a4e0387ea698397515d87519e",
+      "appearance": "241f1a3c0302041014100f30120e0b206551438fba966edfdca47aff34261e57806250bff1d4b2ffeab994ff402b2570120e0b20493e3a804433296a00000000"
+    },
+    "animals-dog": {
+      "fingerprint": "b9398611525cdabca381645a10ee8526df3cc81641682e7bfc9bead306e5870c",
+      "appearance": "0202040f00000000000000000000000038262f80b2967eef9e7067ef35222c8035272760a38978ef9f806fef3323236000000000000000000000000000000000"
+    },
+    "animals-fox": {
+      "fingerprint": "424322fa0dfb0e53b7277944fa79e06d266f39e91d5a18efa4aa84ad94b5747f",
+      "appearance": "221c1c40151010300f0a0710292123603d2f2c6bd19c74ffd0916aff63463d8e28242750e0c5aeefe0bca5ff554541800000000003020410110b0a2000000000"
+    },
+    "animals-rabbit": {
+      "fingerprint": "251c849119dc966a978d02f5cee504721af26a9bf0584b268f2a739ea94f2adf",
+      "appearance": "05050820322831504a38478f000000001a181f50bc98abdfad93acef08070c2f857888bfdac8e1ffdabedfff40394870312c354f7e7187bf756782aa0e0c0f10"
+    },
+    "animals-frog": {
+      "fingerprint": "554efbbe67c66af3a27c6e42260cc34dba0c2e51df7a14851de5414fab68244c",
+      "appearance": "00000000313d2c642c3b2b6003030515303e2f70b3d69effa8d1a0ff24372f70566953afededb5ffececb5ff466254af000000000a09103f0a080f3b00000000"
+    },
+    "animals-panda": {
+      "fingerprint": "43623a54c05d412eedb231e5f392d0aa07d0372cff0a0deeed21ea8b0840fe97",
+      "appearance": "08080c20030204100403051007060a20534f5c9f9592a1ffa8a7b6ff343340806a666c8f9a9baeffa9a9bfff48455070000000001110163b08070c3000000000"
+    },
+    "animals-penguin": {
+      "fingerprint": "5276068ac952f16155dc6968447b7be5dbe67befcb94a72f0e8a8a2d902a2231",
+      "appearance": "0000000011101830110f17300e111320100e1850c7bbc0ffb4aaafff100e185015131f60aaa1a3f3a59c9cef15131f60000000002116102f1f150d2300000000"
+    },
+    "animals-owl": {
+      "fingerprint": "fa6dff481e39011a50d61e630a4abb0857ea5f4fbfbdec37daf047286d6d4cc2",
+      "appearance": "1c1a23300000000003020410100d152a48405c8fa99bb1ffd8c4d7ff392d4a605c4d75a0ad91cbffa481c5ff382a4b70000000000d0b133508070c3000000000"
+    },
+    "animals-tiger": {
+      "fingerprint": "014bd4a7a10918c8929662e820bc125264a1db02ea78a0d611928e68fbbfc1cc",
+      "appearance": "07060820030204100b08092003020410624b47a8bb946bffc69365ff32252870664b3b9ff0d9c2ffe8bda1ff281a153f000000001611124008070c3000000000"
+    },
+    "animals-koala": {
+      "fingerprint": "82fbbe375017e6ab618a5c59b21f440689447d21a22792404044b15fa16023a7",
+      "appearance": "0000000000000000000000000b0f0c104e4959808c91a5bf85889fbf4f495c8f34343f59aeb0d1ff999dbbff393d467100000000100f15301211194003020410"
+    },
+    "animals-elephant": {
+      "fingerprint": "f51a9ed49c7a0b3590e145ea19be58719c262efdd7d6ec84a98a8635030d2e57",
+      "appearance": "0000000000000000000000000c0f10105a5568807a8fa8d66f84a3d55c576c8f413d4c6060718fcf718ab1df413d4c60000000000b0d12200b0d122000000000"
+    },
+    "animals-octopus": {
+      "fingerprint": "27a0d737a7b3bae76b92a828995283d6f4eddb6a6311183a167ed95143b0a4e0",
+      "appearance": "00000000000000000201020a000000002f212e50b37e9cefb17696ef2f1e2c504c35499fbd779bfabb6e94fa4a2d439f00000000000000000000000000000000"
+    },
+    "cars-hatchback": {
+      "fingerprint": "c089aa7442ebf9dd12aac2602c608d70edfe0f86aafcf71c51779404bd35c855",
+      "appearance": "0000000000000000000000000000000013211d306b979cf0669d9ddf0a090f3d3f4a519f396768cf3b6b6ecf2c464b9f00000000000000000000000000000000"
+    },
+    "cars-sports-coupe": {
+      "fingerprint": "bde7dbe4d9bab60cf904d93ee251adff9b855b7b91a703d947120e804fd31bcb",
+      "appearance": "00000000000000000000000000000000050508206a4c518f91676caf311e1e403b2c2e70391f2f8f472a348f2d20267000000000000000000000000000000000"
+    },
+    "cars-taxi": {
+      "fingerprint": "15ff6e74cf5f37e086d6348c7867e3f2947f8020c90140c68e33def0bc114d3c",
+      "appearance": "0000000013110e2013110e2003020410221d1330b4aa87efada586e0120e0a204e413d9f7e6651cf806650cf4e3b2d9f00000000000000000000000000000000"
+    },
+    "cars-electric": {
+      "fingerprint": "1614aa1fc35d3e7326dea85ea76cede8909e91ea0dc825b23392ab45672ed45a",
+      "appearance": "00000000000000000000000000000000030204104f506aaf42435aaf030305144b45639f645a8ccf7c70aecf4b436b9f00000000000000000000000000000000"
+    },
+    "cars-suv": {
+      "fingerprint": "a0e0600a9ffd7b7222771dda9d0f595910049842c1b7992212934533a620f61b",
+      "appearance": "00000000000000000000000000000000414a5baf627188ff546470ef0c0f11303637409f3b4a4b9f3e4e4eaf2625318f00000000000000000000000000000000"
+    },
+    "cars-convertible": {
+      "fingerprint": "359e67b0ed0ca25cf6d524418bd69fb4866604413be0dd8f32b9bbd4b6d2192c",
+      "appearance": "000000000000000000000000000000001f171a204534468f57485470322a29403a2f3a703d2b3c8f4b36478f2a212e7000000000000000000000000000000000"
+    },
+    "cars-pickup": {
+      "fingerprint": "d1c09e3ee3a5d530f913535c28ace0ad2e11579bb832edd608d2b673c9992528",
+      "appearance": "000000000000000000000000000000000c0f1730293447807aa0c2ef11141e45353a4e9f3b526f9f3953729f2d354a8f00000000000000000000000000000000"
+    },
+    "cars-rally": {
+      "fingerprint": "3f746badef448f542fee4385beb216ccad61507c29b117ee577a0764453f0d3f",
+      "appearance": "000000000000000000000000000000001713164287817dbf816f6ec9241a16404c383a8f815655af846456af4835318000000000000000000000000000000000"
+    },
+    "cars-minivan": {
+      "fingerprint": "9df96fa0881546eedef27c485d97287bfffbb682d94571449f1974ad012b02d7",
+      "appearance": "000000000000000000000000000000006582888f83abb4bf64828eaf0d111120495867af5f8f9ccf5c8e9bcf3342509f00000000000000000000000000000000"
+    },
+    "cars-classic": {
+      "fingerprint": "b0ae15ac8a459e13b48468104a84401aa5e2d52c3e026872a8cfc7378a29d32c",
+      "appearance": "00000000000000000000000000000000030204103f4b4c8f475750a0030204103a3e409172796fcf787c73cf3d40439f00000000000000000000000000000000"
+    },
+    "cars-race-car": {
+      "fingerprint": "5e11956139265acfc5d3a1ce558fc96e80f8deba1456dd39f7cdc067365634ef",
+      "appearance": "00000000000000000000000000000000352433804d333e706e52539f11090c20302a3170351d29603c29387b271a1e5000000000000000000000000000000000"
+    },
+    "cars-camper": {
+      "fingerprint": "a5b02c507e086a7f724d34285e4099c0caa130ac573136e4cc296930859b9881",
+      "appearance": "00000000000000000000000003020410686a6caf878c96ff7f8084df14101030533f5da2654a63cf775861cf4f3e3f9f00000000000000000000000000000000"
+    },
+    "food-drinks-pizza": {
+      "fingerprint": "8c583afd52dcd698b34de30f0132ae296f310d81fd35137172c63b44acd32ed1",
+      "appearance": "25201b40816a4d9f8d654fbf3e2e2150453c2d63fad689ffe1bc7fff241d194a000000005f4b3e9fa38d5fcf000000000000000000000000241c154000000000"
+    },
+    "food-drinks-burger": {
+      "fingerprint": "c16c4eebb579e27c3435e03c526ca758c558f2ad089dcc9d98e0d55f7959d49b",
+      "appearance": "00000000241d194015111030000000008163489ff5b77dffe7ab77ff523a2d7e5b4848bf956b5fff9d715eff3d323280120d0b203c2b1c403c281a4003020410"
+    },
+    "food-drinks-fries": {
+      "fingerprint": "903af9590d9dfe11bfca735819721e5c17e4d5561b52600623f33a00f08fd225",
+      "appearance": "2a231640483f2e734237319f00000000372c2360a59265f0997d53cf03030516412a2a50de958effda8486ff0000000005050820a85960bf7c3d489f00000000"
+    },
+    "food-drinks-doughnut": {
+      "fingerprint": "3f1d05ab8c3c39790646a92b1b3b8a91493aa1a73ee326a111614e023865688b",
+      "appearance": "0302041076475faf75475eae150e143074485faebb718acfbb6f8acf73455ba0694454ae945d6ecfb27175cf593948a00f0c08105b453faf59413bae0f0a0710"
+    },
+    "food-drinks-taco": {
+      "fingerprint": "a81d11ae79b000d8b76177a86bc3889c3355fdcc0059b94f731d42f7461ae943",
+      "appearance": "00000000000000000f0c0610000000003b2e296cac8867ff937457ef0505082093754abff5bb69fff3b460ff7356339f00000000000000000000000000000000"
+    },
+    "food-drinks-sushi": {
+      "fingerprint": "c6c3612bfc4b9ca6ea1a2b56702d5f1ca7be21f3e3ac52dde3be69632c2bd9ec",
+      "appearance": "0000000003020410442d2b6022151430563b3980a27477ffb5807dff765a59af7b61568fb09796ffa99ca2ff51454d8f0302041019161a400000000000000000"
+    },
+    "food-drinks-ramen": {
+      "fingerprint": "df30a794b4d4009ac0977614e43f81f084bd2191a113546dc7b4ff402091e734",
+      "appearance": "0b080c100b080c100a0607100a060710413a2f50a2887ccf7164589f3c332c605b43479ff5af96ffe6998dff3224286003020410442a3170341f276000000000"
+    },
+    "food-drinks-coffee": {
+      "fingerprint": "ae23c8553add5c15e4abaaabebb0fd0fe0ed805d371ec5e1c127dc2958ed34c2",
+      "appearance": "00000000251d2b37100d061003020410282325509a7364bf947069cf18131a52362d3370dcaa8fffba8a7fff251e286005050820362d3b402e27334005050820"
+    },
+    "food-drinks-cupcake": {
+      "fingerprint": "9c384d172d209f356d32c76f509f8bdfafe600e7982f7386ffdb3f355583bb6a",
+      "appearance": "0000000030252b4134283050120f0a2033262f50dfa9c1ffdda0b7ff261b25505742568fb687b3ffa4749eff543b4f8009080d20594c78bf594c78bf05050820"
+    },
+    "food-drinks-bubble-tea": {
+      "fingerprint": "e5b70d951d764bb6079b2590d2d666632706ad5ba168e021dced120fad5e0624",
+      "appearance": "0000000000000000221d2f60000000002d2e3350797583cf62626faf0c0f0d1021191a40ba8b81ff674a4daf0000000005050820513d48bf3c2e2c6000000000"
+    },
+    "food-drinks-lemonade": {
+      "fingerprint": "4dd6ce0a9a6f058f8f25fe86a224c190d9050719ac54ebf704a01f1f7a97d9ce",
+      "appearance": "0000000019131c501c1519400f0c06100b091143b2b9b5ffa7a38dff48361f5100000000edd699ffb69967e500000000000000008a7f62af7a725b8f00000000"
+    },
+    "food-drinks-ice-cream": {
+      "fingerprint": "3437f94293832ca038ad0f40df94fc3c57caaa04d7efa25a26f4aa10932df947",
+      "appearance": "000000007c5e729f5740528f05050820402f3a50f4abc9ffe394c0ff0e0b124005040820996a68df4836368f00000000000000003629256b0302041000000000"
     }
   }
 }

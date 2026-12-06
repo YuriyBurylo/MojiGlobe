@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".82" y2="1">
+      <stop stop-color="#c9ed88"/>
+      <stop offset="1" stop-color="#52b894"/>
+    </linearGradient>
+  </defs>
+  <path d="M47 131q3-23 29-37q-5-25 19-33q25-7 33 17q8-24 33-17q24 8 19 33q26 14 29 37q9 48-81 52q-90-4-81-52Z" fill="url(#paint)" stroke="#292440" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="147" rx="59" ry="27" fill="#f5efb7" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="101" cy="93" rx="13" ry="17" fill="#fff8da" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="155" cy="93" rx="13" ry="17" fill="#fff8da" stroke="#292440" stroke-width="3"/>
+  <ellipse cx="103" cy="94" rx="5.5" ry="8" fill="#292440" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="104.6" cy="91.5" rx="1.7" ry="1.7" fill="#fff8ee" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="153" cy="94" rx="5.5" ry="8" fill="#292440" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="154.6" cy="91.5" rx="1.7" ry="1.7" fill="#fff8ee" stroke="#292440" stroke-width="0"/>
+  <path d="M118 137q10 13 20 0" fill="none" stroke="#292440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="78" cy="137" rx="9" ry="4.5" fill="#e55f8a75" stroke="#292440" stroke-width="0"/>
+  <ellipse cx="178" cy="137" rx="9" ry="4.5" fill="#e55f8a75" stroke="#292440" stroke-width="0"/>
+  <path d="M203 67q3 6 9 9q-6 3 -9 9q-3 -6 -9 -9q6 -3 9 -9Z" fill="#ffcf65" stroke="#292440" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

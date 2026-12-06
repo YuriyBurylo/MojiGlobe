@@ -11,7 +11,7 @@ import {changeCredits, creditHistory, recordCredits} from './credits.mjs';
 import {setupReliability, requestAllowed, failJob, cleanRemovedImages, securityEvent} from './reliability.mjs';
 import http from 'node:http';
 import {spawn} from 'node:child_process';
-import {paymentConfig,setupPayments,isPremium,listProducts,checkout,callback,history} from './payments.mjs';
+import {paymentConfig,setupPayments,isPremium,listProducts,checkout,callback,history,checkPayment,validOrderId} from './payments.mjs';
 import {zipFiles} from './image-tools.mjs';
 import {normalizeArtwork} from './art-images.mjs';
 import {generateAI,DEFAULT_MODEL} from './provider.mjs';
@@ -221,8 +221,7 @@ export async function handleRequest(req,res){const url=new URL(req.url,'http://l
  const seo=p.match(/^\/(en|uk|ru)\/(collections(?:\/([a-z0-9-]+))?|business)$/);if(m==='GET'&&seo){const kind=seo[2]==='business'?'business':seo[3]?'collection':'directory',html=page(catalog,seo[1],kind,seo[3],origin,indexable);if(!html)return json(res,404,{error:'Collection not found'});event(db,kind==='collection'?'collection_view':kind==='business'?'business_view':'directory_view',seo[3]||'');res.setHeader('Content-Type','text/html; charset=utf-8');return res.end(html)}
  if(m==='GET'&&p.startsWith('/preview/')){
   const name=p.slice('/preview/'.length);
-  const item=catalog.items.find(entry=>entry.preview===p);
-  if(!item||!/^moji-character-[a-z0-9-]+\.webp$/.test(name))return json(res,404,{error:'Not found'});
+  if(!/^[a-z0-9-]+\.webp$/.test(name)||!catalog.items.some(item=>item.preview===p&&name===item.id+'.webp'))return json(res,404,{error:'Not found'});
   res.writeHead(200,{'Content-Type':'image/webp','Cache-Control':'public, max-age=300'});
   return res.end(readFileSync(join(root,'assets','previews',name)));
  }
@@ -243,7 +242,12 @@ export async function handleRequest(req,res){const url=new URL(req.url,'http://l
  if(m==='GET'&&p==='/api/catalog')return json(res,200,catalog);
  if(m==='GET'&&p==='/api/me')return json(res,200,{user:publicUser(user(req)),demo,aiConfigured,paymentMode:pay.mode,mailEnabled:accounts.mailEnabled,mfaAvailable:accounts.mfaAvailable});
  if(m==='GET'&&p==='/api/products')return json(res,200,{mode:pay.mode,products:listProducts(db)});
- if((m==='GET'||m==='POST')&&p==='/payment-return'){res.writeHead(303,{Location:'/#orders','Cache-Control':'no-store'});return res.end()}
+ if((m==='GET'||m==='POST')&&p==='/payment-return'){
+  const orderId=url.searchParams.get('order');
+  const location=validOrderId(orderId)?'/?payment='+orderId+'#orders':'/#orders';
+  res.writeHead(303,{Location:location,'Cache-Control':'no-store'});
+  return res.end();
+ }
  if(m==='POST'&&p==='/api/telegram/webhook'){
   if(!telegram.authorizes(req.headers['x-telegram-bot-api-secret-token']))return json(res,403,{error:'Invalid webhook secret'});
   await telegram.webhook(await body(req));return json(res,200,{ok:true});
@@ -440,10 +444,33 @@ export async function handleRequest(req,res){const url=new URL(req.url,'http://l
    return json(res,200,result);
   }finally{publishing.delete(service)}
  }
- if(p.startsWith('/api/admin/')){if(!isAdmin(db,u))return json(res,403,{error:'Administrator access required'});const b=m==='POST'?await body(req,p==='/api/admin/sticker'?5700000:16000):{};const result=await adminRoute(db,baseCatalog,u,p,m,b);if(m==='POST')catalog=mergedCatalog(db,baseCatalog);return json(res,200,p==='/api/admin/overview'?{...result,demo}:result)}
+ const paymentCheck=m==='POST'&&p.match(/^\/api\/(orders|admin\/payments)\/([^/]+)\/check$/);
+ if(paymentCheck){
+  const [,scope,id]=paymentCheck;
+  if(!validOrderId(id))return json(res,404,{error:'Unknown order'});
+  if(!rate('liqpay-check:'+u.id,8,60_000))return json(res,429,{error:'Too many payment checks'});
+  const admin=scope==='admin/payments';
+  const order=await checkPayment(db,pay,id,admin?{}:{uid:u.id});
+  if(admin)audit(db,u,'payment-check',id,{status:order.status});
+  return json(res,200,{order});
+ }
+ if(p.startsWith('/api/admin/')){
+  if(!isAdmin(db,u))return json(res,403,{error:'Administrator access required'});
+  const b=m==='POST'?await body(req,p==='/api/admin/sticker'?5700000:16000):{};
+  const result=await adminRoute(db,baseCatalog,u,p,m,b);
+  if(m==='POST')catalog=mergedCatalog(db,baseCatalog);
+  if(p==='/api/admin/overview')return json(res,200,{...result,demo});
+  if(p==='/api/admin/payments')return json(res,200,{...result,paymentMode:pay.mode});
+  return json(res,200,result);
+ }
  if(m==='POST'&&p==='/api/report'){if(!rate('report:'+u.id,10,60000))return json(res,429,{error:'Too many reports'});return json(res,200,report(db,u,await body(req),catalog))}
  if(m==='GET'&&p==='/api/orders')return json(res,200,{orders:history(db,u.id)});
- if(m==='POST'&&p==='/api/checkout'){if(!rate('checkout:'+u.id,12,60000))return json(res,429,{error:'Checkout rate limit reached'});const {sku,requestId,promo,expectedMinor}=await body(req);const result=checkout(db,pay,u.id,sku,requestId,promo,expectedMinor);return json(res,200,{...result,user:publicUser(user(req))})}
+ if(m==='POST'&&p==='/api/checkout'){
+  if(!rate('checkout:'+u.id,12,60000))return json(res,429,{error:'Checkout rate limit reached'});
+  const {sku,requestId,promo,expectedMinor,language}=await body(req);
+  const result=checkout(db,pay,u.id,sku,requestId,promo,expectedMinor,language);
+  return json(res,200,{...result,user:publicUser(user(req))});
+ }
  if(m==='POST'&&['/api/generate','/api/generate-pack'].includes(p)){const b=await body(req);return json(res,200,await makeImages(u,b,p.endsWith('-pack')?4:1,clientIp(req)))}
  if(m==='GET'&&p.startsWith('/api/pack/')){const id=p.split('/').at(-1);const rows=db.prepare('SELECT i.id FROM pack_images p JOIN images i ON i.id=p.image_id WHERE p.pack_id=? AND i.uid=? ORDER BY p.position').all(id,u.id);if(!rows.length)return json(res,404,{error:'Pack not found'});return sendZip(res,'mojiglobe-pack',rows.map((i,n)=>({name:`emoji-${n+1}.png`,bytes:artworkBytes(i.id)})))}
  if(m==='GET'&&p==='/api/library')return json(res,200,{images:db.prepare('SELECT id,prompt,created,demo FROM images WHERE uid=? ORDER BY created DESC').all(u.id),packs:db.prepare('SELECT j.id,j.created FROM jobs j WHERE j.uid=? AND j.status=\'complete\' AND j.credits=4 ORDER BY j.created DESC').all(u.id)});

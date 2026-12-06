@@ -1,4 +1,6 @@
 (()=>{const dict={
+"Public offer":["Публічна оферта", "Публичная оферта"],"Privacy policy":["Політика конфіденційності", "Политика конфиденциальности"],"Contact":["Контакти", "Контакты"],"How we process prompts and images":["Як обробляються описи та зображення", "Как обрабатываются описания и изображения"],
+
 "Messenger integrations": ["Інтеграції з месенджерами","Интеграции с мессенджерами"],
 "Manage messenger integrations": ["Керувати інтеграціями з месенджерами","Управлять интеграциями с мессенджерами"],
 "Administrator accounts can publish Telegram packs and send WhatsApp Business stickers.": ["Адміністратори можуть публікувати набори в Telegram і надсилати стікери через WhatsApp Business.","Администраторы могут публиковать наборы в Telegram и отправлять стикеры через WhatsApp Business."],

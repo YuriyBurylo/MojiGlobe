@@ -257,7 +257,12 @@ export async function handleRequest(req,res){const url=new URL(req.url,'http://l
   if(!telegram.authorizes(req.headers['x-telegram-bot-api-secret-token']))return json(res,403,{error:'Invalid webhook secret'});
   await telegram.webhook(await body(req));return json(res,200,{ok:true});
  }
- if(m==='POST'&&p==='/api/payments/liqpay/callback'){if(!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded'))return json(res,415,{error:'Form required'});let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>64000)return json(res,413,{error:'Callback too large'})}const form=new URLSearchParams(raw);if(form.getAll('data').length!==1||form.getAll('signature').length!==1)return json(res,400,{error:'Invalid callback fields'});return json(res,200,callback(db,pay,{data:form.get('data'),signature:form.get('signature')}))}
+ if(m==='POST'&&p==='/api/payments/wayforpay/callback'){
+  // WayForPay posts raw JSON, including when the request uses a form content type.
+  const type=req.headers['content-type']?.split(';',1)[0].trim().toLowerCase();
+  if(type&&!['application/json','application/x-www-form-urlencoded'].includes(type))return json(res,415,{error:'JSON required'});
+  return json(res,200,await callback(db,pay,await body(req,64000)));
+ }
  if(m==='POST'){if(!req.headers['content-type']?.startsWith('application/json'))return json(res,415,{error:'JSON required'});if(req.headers['sec-fetch-site']==='cross-site')return json(res,403,{error:'Cross-site request rejected'});if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return json(res,403,{error:'Origin mismatch'});}
  if(m==='POST'&&p==='/api/share/redeem'){
   if(!rate('share:'+clientIp(req),20,60_000))return json(res,429,{error:'Too many requests'});
@@ -453,7 +458,7 @@ export async function handleRequest(req,res){const url=new URL(req.url,'http://l
  if(paymentCheck){
   const [,scope,id]=paymentCheck;
   if(!validOrderId(id))return json(res,404,{error:'Unknown order'});
-  if(!rate('liqpay-check:'+u.id,8,60_000))return json(res,429,{error:'Too many payment checks'});
+  if(!rate('payment-check:'+u.id,8,60_000))return json(res,429,{error:'Too many payment checks'});
   const admin=scope==='admin/payments';
   const order=await checkPayment(db,pay,id,admin?{}:{uid:u.id});
   if(admin)audit(db,u,'payment-check',id,{status:order.status});

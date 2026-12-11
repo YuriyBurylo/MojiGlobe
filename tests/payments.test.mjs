@@ -1,45 +1,137 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {checkout,callback,encode,setupPayments,isPremium,paymentConfig,DAY,sign} from '../payments.mjs';
-const config={mode:'liqpay',publicKey:'merchant-test',privateKey:'test-private',origin:'https://example.com'};
-function dbNew(mode='liqpay'){const db=new DatabaseSync(':memory:');db.exec('CREATE TABLE users(id TEXT PRIMARY KEY,credits INTEGER DEFAULT 2,premium INTEGER DEFAULT 0)');setupPayments(db,mode,false);db.exec("INSERT INTO users(id) VALUES('u'),('other')");return db}
-const usr=db=>db.prepare("SELECT * FROM users WHERE id='u'").get();
-const fields=(order,patch={})=>encode({public_key:config.publicKey,order_id:order.orderId,status:'success',amount:'429.00',currency:'UAH',payment_id:'transaction-1',...patch},config.privateKey);
-test('signed checkout, amount frozen, duplicate and forged callback protection, refund review',()=>{const db=dbNew();try{const o=checkout(db,config,'u','plus','idempotent-123456');assert.equal(o.status,'pending');assert.equal(usr(db).credits,2);const data=JSON.parse(Buffer.from(o.checkout.data,'base64'));assert.equal(data.version,7);assert.equal(data.amount,'429.00');assert.equal(data.server_url,'https://example.com/api/payments/liqpay/callback');assert.equal(o.checkout.signature,sign(o.checkout.data,config.privateKey));assert.equal(checkout(db,config,'u','plus','idempotent-123456').orderId,o.orderId);assert.throws(()=>checkout(db,config,'u','mini','idempotent-123456'));assert.throws(()=>callback(db,config,{...fields(o),signature:'wrong'}));assert.throws(()=>callback(db,config,fields(o,{amount:'1.00'})));assert.throws(()=>callback(db,config,fields(o,{currency:'USD'})));assert.throws(()=>callback(db,config,fields(o,{public_key:'different'})));assert.equal(callback(db,config,fields(o,{status:'processing'})).granted,false);assert.equal(usr(db).credits,2);assert.equal(callback(db,config,fields(o)).granted,true);assert.equal(usr(db).credits,52);assert.ok(isPremium(usr(db)));const until=usr(db).premium_until;assert.equal(callback(db,config,fields(o)).granted,false);assert.equal(usr(db).premium_until,until);assert.equal(usr(db).credits,52);const o2=checkout(db,config,'u','plus','idempotent-123457');assert.throws(()=>callback(db,config,fields(o2)));callback(db,config,fields(o2,{payment_id:'transaction-2'}));assert.equal(usr(db).premium_until,until+30*DAY);callback(db,config,fields(o,{status:'reversed'}));assert.equal(db.prepare('SELECT status FROM payments WHERE id=?').get(o.orderId).status,'review');assert.equal(callback(db,config,fields(o)).review,true);db.prepare("UPDATE users SET premium_until=? WHERE id='u'").run(Date.now()-100);assert.equal(isPremium(usr(db)),false);}finally{db.close()}});
-test('annual pass, disabled mode, demo/live isolation and configuration',()=>{const db=dbNew();try{const o=checkout(db,config,'u','annual','annual-123456789');callback(db,config,fields(o,{amount:'849.00'}));assert.ok(usr(db).premium_until>Date.now()+364*DAY);assert.throws(()=>checkout(db,{mode:'disabled'},'u','mini'));assert.throws(()=>setupPayments(db,'demo',true));assert.throws(()=>paymentConfig({PAYMENT_MODE:'liqpay'},true));assert.throws(()=>paymentConfig({PAYMENT_MODE:'liqpay'},false));assert.throws(()=>paymentConfig({PAYMENT_MODE:'demo'},false));}finally{db.close()}});
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import { callback, checkout, DAY, isPremium, paymentConfig, setupPayments } from '../payments.mjs';
 
-test('LiqPay sandbox uses test credentials and an isolated database',()=>{
-  const env={
-    PAYMENT_MODE:'liqpay-sandbox',
-    LIQPAY_PUBLIC_KEY:'sandbox_test_public',
-    LIQPAY_PRIVATE_KEY:'sandbox_test_private',
-    SECURE_COOKIE:'1',
-    PUBLIC_BASE_URL:'https://sandbox.example.test',
+const env = {
+  PAYMENT_MODE: 'wayforpay',
+  WAYFORPAY_MERCHANT_ACCOUNT: 'mojiglobe-checkout',
+  WAYFORPAY_MERCHANT_SECRET_KEY: 'local-fixture-key',
+  PUBLIC_BASE_URL: 'https://example.com',
+  SECURE_COOKIE: '1',
+};
+const config = paymentConfig(env, false);
+const testEnv = {
+  ...env,
+  PAYMENT_MODE: 'wayforpay-sandbox',
+  WAYFORPAY_MERCHANT_ACCOUNT: 'test_merch_n1',
+  WAYFORPAY_MERCHANT_SECRET_KEY: 'flk3409refn54t54t*FNJRET',
+};
+const signature = (secret, parts) => createHmac('md5', secret).update(parts.join(';')).digest('hex');
+
+function database(mode = config.mode) {
+  const db = new DatabaseSync(':memory:');
+  db.exec('CREATE TABLE users(id TEXT PRIMARY KEY,credits INTEGER DEFAULT 2,premium INTEGER DEFAULT 0)');
+  setupPayments(db, mode, false);
+  db.exec("INSERT INTO users(id) VALUES('customer')");
+  return db;
+}
+
+const customer = db => db.prepare("SELECT * FROM users WHERE id='customer'").get();
+const status = (db, id) => db.prepare('SELECT status FROM payments WHERE id=?').get(id).status;
+
+function notice(config, order, overrides = {}) {
+  const data = {
+    merchantAccount: config.merchant,
+    orderReference: order.orderId,
+    amount: '429.00',
+    currency: 'UAH',
+    authCode: '123456',
+    cardPan: '44****1212',
+    transactionStatus: 'Approved',
+    reasonCode: '1100',
+    ...overrides,
   };
-  const sandbox=paymentConfig(env,false);
-  assert.throws(()=>paymentConfig({...env,LIQPAY_PRIVATE_KEY:'live-key'},false),/sandbox_ keys/);
-  assert.throws(()=>paymentConfig({...env,PAYMENT_MODE:'liqpay'},false),/live merchant keys/);
-  assert.throws(()=>paymentConfig(env,true),/DEMO_MODE=0/);
-  const db=dbNew(sandbox.mode);
-  const live=dbNew();
+  data.merchantSignature = signature(config.secret, [
+    data.merchantAccount, data.orderReference, data.amount, data.currency,
+    data.authCode, data.cardPan, data.transactionStatus, data.reasonCode,
+  ]);
+  return data;
+}
+
+test('signed checkout, stored price, callback validation and exactly-once entitlements', async () => {
+  const db = database();
   try {
-    assert.throws(()=>setupPayments(db,'liqpay',false),/separate databases/);
-    assert.throws(()=>setupPayments(live,sandbox.mode,false),/separate databases/);
-    const sandboxOrder=checkout(db,sandbox,'u','plus','sandbox-test-001',undefined,undefined,'uk');
-    const payload=JSON.parse(Buffer.from(sandboxOrder.checkout.data,'base64'));
-    assert.equal(payload.public_key,env.LIQPAY_PUBLIC_KEY);
-    assert.equal(payload.language,'uk');
-    assert.equal(payload.result_url,env.PUBLIC_BASE_URL+'/payment-return?order='+sandboxOrder.orderId);
-    const notification=encode({
-      public_key:sandbox.publicKey,order_id:sandboxOrder.orderId,status:'sandbox',
-      amount:'429.00',currency:'UAH',payment_id:123456,
-    },sandbox.privateKey);
-    assert.equal(callback(db,sandbox,notification).granted,true);
-    assert.equal(callback(db,sandbox,notification).granted,false);
-    assert.equal(usr(db).credits,52);
-    const liveOrder=checkout(live,config,'u','plus');
-    assert.throws(()=>callback(live,config,fields(liveOrder,{status:'sandbox'})),/Unexpected sandbox status/);
-    assert.equal(usr(live).credits,2);
+    const order = checkout(db, config, 'customer', 'plus', 'idempotent-123456', undefined, undefined, 'uk');
+    const { url, fields } = order.checkout;
+    assert.equal(url, 'https://secure.wayforpay.com/pay');
+    assert.equal(fields.language, 'UA');
+    assert.equal(fields.merchantDomainName, 'example.com');
+    assert.equal(fields.amount, '429');
+    assert.equal(fields['productPrice[]'], fields.amount);
+    assert.equal(fields.serviceUrl, 'https://example.com/api/payments/wayforpay/callback');
+    assert.equal(fields.returnUrl, 'https://example.com/payment-return?order=' + order.orderId);
+    assert.equal(fields.merchantSignature, signature(config.secret, [
+      config.merchant, config.domain, order.orderId, fields.orderDate, '429', 'UAH',
+      'MojiGlobe AI Plus · 30 days', 1, '429',
+    ]));
+    const retry = checkout(db, config, 'customer', 'plus', 'idempotent-123456');
+    assert.equal(retry.orderId, order.orderId);
+    assert.equal(retry.checkout.fields.orderDate, fields.orderDate);
+    assert.throws(() => checkout(db, config, 'customer', 'mini', 'idempotent-123456'), /already used/);
+    await assert.rejects(callback(db, config, { ...notice(config, order), merchantSignature: 'invalid' }), /Invalid signature/);
+    await assert.rejects(callback(db, config, notice(config, order, { merchantAccount: 'other' })), /mismatch/);
+    await assert.rejects(callback(db, config, notice(config, order, { amount: '1.00' })), /mismatch/);
+    await assert.rejects(callback(db, config, notice(config, order, { currency: 'USD' })), /mismatch/);
+    await assert.rejects(callback(db, config, notice(config, order, { reasonCode: '1101' })), /Invalid success/);
+    await callback(db, config, notice(config, order, { transactionStatus: 'WaitingAuthComplete' }));
+    assert.equal(customer(db).credits, 2);
+
+    const ack = await callback(db, config, notice(config, order));
+    assert.equal(ack.status, 'accept');
+    assert.equal(ack.orderReference, order.orderId);
+    assert.equal(ack.signature, signature(config.secret, [order.orderId, 'accept', ack.time]));
+    assert.equal(status(db, order.orderId), 'paid');
+    assert.ok(isPremium(customer(db)));
+    const until = customer(db).premium_until;
+    await callback(db, config, notice(config, order));
+    assert.equal(customer(db).credits, 52);
+    assert.equal(customer(db).premium_until, until);
+
+    await callback(db, config, notice(config, order, { transactionStatus: 'Refunded', amount: 100 }));
+    await callback(db, config, notice(config, order));
+    assert.equal(status(db, order.orderId), 'review');
+    assert.equal(customer(db).credits, 52);
   } finally {
     db.close();
+  }
+});
+
+test('annual pass, disabled checkout and separate payment databases', async () => {
+  const live = database('disabled');
+  try {
+    setupPayments(live, 'wayforpay', false);
+    const order = checkout(live, config, 'customer', 'annual');
+    await callback(live, config, notice(config, order, { amount: '849' }));
+    assert.ok(customer(live).premium_until > Date.now() + 364 * DAY);
+    assert.throws(() => checkout(live, { mode: 'disabled' }, 'customer', 'mini'), /disabled/);
+    assert.throws(() => setupPayments(live, 'demo', true), /separate databases/);
+    assert.throws(() => setupPayments(live, 'wayforpay-sandbox', false), /separate databases/);
+    assert.throws(() => setupPayments(live, 'liqpay-sandbox', false), /separate databases/);
+    assert.throws(() => paymentConfig(env, true), /DEMO_MODE=0/);
+    assert.throws(() => paymentConfig({ ...env, WAYFORPAY_MERCHANT_SECRET_KEY: '' }, false), /merchant credentials/);
+    assert.throws(() => paymentConfig({ ...env, PAYMENT_MODE: 'liqpay' }, false), /Invalid PAYMENT_MODE/);
+  } finally {
     live.close();
+  }
+});
+
+test('public sandbox credentials cannot authorize live payments or unconfirmed callbacks', async () => {
+  const sandbox = paymentConfig(testEnv, false);
+  assert.throws(() => paymentConfig({ ...env, PAYMENT_MODE: sandbox.mode }, false), /test merchant credentials/);
+  assert.throws(() => paymentConfig({ ...testEnv, PAYMENT_MODE: 'wayforpay' }, false), /live merchant credentials/);
+  assert.throws(() => paymentConfig({ ...env, WAYFORPAY_MERCHANT_SECRET_KEY: sandbox.secret }, false), /live merchant credentials/);
+  const db = database(sandbox.mode);
+  try {
+    assert.throws(() => setupPayments(db, 'wayforpay', false), /separate databases/);
+    const order = checkout(db, sandbox, 'customer', 'plus');
+    const signed = notice(sandbox, order);
+    await assert.rejects(callback(db, sandbox, signed, async () => Response.json({ reasonCode: 1127 })), /could not confirm/);
+    assert.equal(customer(db).credits, 2);
+    await callback(db, sandbox, signed, async () => Response.json(signed));
+    assert.equal(customer(db).credits, 52);
+  } finally {
+    db.close();
   }
 });

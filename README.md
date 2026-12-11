@@ -101,7 +101,7 @@ Free collection ZIPs are accessible without sign-in; complete collection ZIPs re
 - Complete live provider test with budget cap, improved resampling, image-output moderation and consistent-character reference-image workflows.
 - Add verified emails, password recovery, durable abuse limits, account deletion, admin dashboard, crash reconciliation, monitoring, backups and complete security review.
 - Move to PostgreSQL/object storage as appropriate; private HTTPS deployment and testing.
-- Verify the implemented LiqPay adapter with approved merchant credentials over HTTPS; confirm settlements, tax handling, refunds and reconciliation. Never use demo mode in production.
+- Verify the WayForPay adapter with approved merchant credentials over HTTPS; confirm settlements, tax handling, refunds and reconciliation. Never use demo mode in production.
 - Build localized collection pages, SEO, analytics, platform-specific sticker exports and reviewed legal policies; private beta and commercial validation.
 
 This is a local development release. No live API key, actual provider billing, live merchant credentials, or public deployment has been supplied or verified.
@@ -112,30 +112,30 @@ Default local demo: `DEMO_MODE=1`, `PAYMENT_MODE=demo` (or unset). No money chan
 
 Nine one-time SKUs: 30-day and 365-day Premium, 10/25/50/100/250-credit packs, AI Plus and Creator Pro 30-day bundles. Credits in bundles are granted once per purchase, not recurring monthly. Creator Pro does not yet grant a distinct commercial license. Displayed UAH prices are illustrative fixed prices in `payments.mjs`, not FX conversions. Set and review actual pricing before going live; all checkout amounts are server-controlled and frozen in the database when the order is created.
 
-### LiqPay sandbox and live checkout
+### WayForPay sandbox and live checkout
 
-Start with a separate SQLite directory or PostgreSQL database and a public HTTPS test origin. Set the server environment for sandbox checkout.
+Use an isolated SQLite directory or PostgreSQL database and a public HTTPS staging origin. Use the published [WayForPay test merchant credentials](https://wiki.wayforpay.com/en/view/852472).
 
-```dotenv
+~~~dotenv
 DEMO_MODE=0
-PAYMENT_MODE=liqpay-sandbox
-DATA_DIR=./data-liqpay-sandbox
+PAYMENT_MODE=wayforpay-sandbox
+DATA_DIR=./data-wayforpay-sandbox
 PUBLIC_BASE_URL=https://your-test-host.example
 SECURE_COOKIE=1
-LIQPAY_PUBLIC_KEY=sandbox_YOUR_PUBLIC_KEY
-LIQPAY_PRIVATE_KEY=sandbox_YOUR_PRIVATE_KEY
-```
+WAYFORPAY_MERCHANT_ACCOUNT=YOUR_TEST_MERCHANT_ACCOUNT
+WAYFORPAY_MERCHANT_SECRET_KEY=YOUR_TEST_MERCHANT_SECRET_KEY
+~~~
 
-Set `PUBLIC_BASE_URL` to the exact HTTPS origin without a trailing slash. Keep both keys in server environment variables. LiqPay must be able to send the signed form POST to `/api/payments/liqpay/callback` even if you restrict access to the rest of the staging site. Use LiqPay's test cards to exercise a success and a decline, then check the order and credit balance in Purchase history. [LiqPay test cards](https://www.liqpay.ua/en/doc/api/testing)
+Set the exact HTTPS origin without a trailing slash. For Vercel, use an isolated staging database via `DATABASE_URL`. WayForPay sends signed JSON to `/api/payments/wayforpay/callback`, which must be reachable by WayForPay. Test approval and decline with a test payment method supplied by WayForPay, then check order history and the credit balance.
 
-After merchant approval and sandbox acceptance, configure `PAYMENT_MODE=liqpay` on the production HTTPS origin with the approved live keys and a separate live database. `PAYMENT_MODE=disabled` disables checkout. Demo, sandbox, and live databases have separate environment markers.
+Keep `PAYMENT_MODE=disabled` in production until the [WayForPay merchant is active](https://help.wayforpay.com/view/1737806) and staging verification is complete. Then set `PAYMENT_MODE=wayforpay`, the approved credentials and the production origin, and redeploy. Keep the merchant secret server-only. Existing live orders remain in the production database. Use a fresh staging database for WayForPay sandbox orders.
 
-Checkout uses LiqPay v7 with a signed hosted payment form. A verified callback or server-side status lookup confirms the merchant, order, UAH amount and payment ID before credits or Premium are granted. Both paths share the same transaction, so repeated confirmations grant access once. Purchase history checks a pending order on return from LiqPay and offers **Check payment** for pending and failed orders. Administrators can check any LiqPay order from **Admin → Payments**. [LiqPay Checkout](https://www.liqpay.ua/en/doc/api/internet_acquiring/checkout) · [Payment status API](https://www.liqpay.ua/en/doc/api/information/status_payment)
+A signed hosted checkout sends the customer to WayForPay. A verified callback or a server-side status check matches the merchant, order, amount and currency before granting credits or Premium once. Sandbox callbacks also require confirmation from the provider status API because the test signing key is public. Purchase history can check pending or failed orders. Administrators can reconcile orders for the configured merchant from **Admin → Payments**. [Purchase and callbacks](https://wiki.wayforpay.com/en/view/852102) · [Check Status](https://wiki.wayforpay.com/en/view/852117)
 
-Full reversals are flagged for review. Use the merchant dashboard to reconcile refunds and settlement. Tests exercise checkout, callbacks and status lookup with simulated provider responses.
+Refunded or voided orders are flagged for review. Use the merchant dashboard to reconcile refunds and settlement. Automated tests exercise the hosted form, callbacks and status lookup with simulated provider responses.
 
 ### Sales report
-Run `npm run sales` for gross order totals by mode, currency and status. Only paid live LiqPay orders count toward confirmed gross revenue. Use the LiqPay register for settlement, fees and accounting.
+Run `npm run sales` for gross order totals by mode, currency and status. Paid live WayForPay orders and historical paid LiqPay orders count toward confirmed gross revenue. Use the provider reports for settlement, fees and accounting.
 
 ## v0.4 — administration and languages
 
@@ -145,7 +145,7 @@ Run `npm run sales` for gross order totals by mode, currency and status. Only pa
 - Upload transparent PNG or WebP (up to 4 MB in the browser). The browser converts WebP to PNG, and the server validates and normalizes the PNG. Edit metadata, move a sticker to another collection, toggle free/premium, or hide it from the public catalog. Hiding is reversible. Uploaded art must be authorized for redistribution.
 - Customers can report catalog items after signing in. Administrators can resolve or dismiss reports and hide the reported artwork. This is a manual review queue, not full automated moderation.
 - User adjustments require a reason; changing Premium days sets expiry from now (0 removes the pass), and leaving blank preserves expiry. Suspension invalidates sessions. Administrator accounts cannot be modified via the customer management form.
-- Dashboard and APIs are restricted to explicit admin roles. Mutations are audited and JSON same-origin checks are enforced. Recent lists are capped (users 500, payments/reports/audit 250); pagination, MFA, production security audit, email verification and automatic refunds remain future work. Live AI and LiqPay still require credentials and real-provider testing.
+- Dashboard and APIs are restricted to explicit admin roles. Mutations are audited and JSON same-origin checks are enforced. Recent lists are capped (users 500, payments/reports/audit 250); pagination, MFA, production security audit, email verification and automatic refunds remain future work. Live AI and WayForPay require provider credentials.
 - Back up `DATA_DIR` securely (including the SQLite database and generated images). Use a consistent SQLite backup or stop the server before copying data. The source ZIP contains no customer data or credentials.
 
 ## v0.5 — messenger export and sharing
@@ -212,4 +212,4 @@ The dashboard displays aggregated counts for the last 30 UTC calendar days, by e
 Run `npm test` (12 automated tests) for previous and new flows. Live-mode tests use fake merchant keys and signed test callbacks, not real transactions. No payment, SEO, or provider go-live was performed.
 
 ## v0.6.1 — MojiGlobe rebranding
-New orbital logo, favicon, site name, localized interface, SEO/social metadata, LiqPay description, exported filenames and manifest branding. MitzvaPop remains the original Jewish artwork subbrand. All 21 collections and 160 entries are retained, with original third-party attributions and license files unchanged. No schema change. To upgrade, stop v0.6, back up the entire data directory and copy it to the new installation, or point DATA_DIR at the existing directory. Keep the same demo/live configuration. Internal cookie/local-storage keys, IDs and payment SKUs are intentionally unchanged for compatibility. The former name may survive in historical user-entered content and existing database records; no such records are rewritten. The new name is provisional pending formal trademark/domain clearance. No deployment, domain registration or live payments have occurred.
+New orbital logo, favicon, site name, localized interface, SEO/social metadata, checkout description, exported filenames and manifest branding. MitzvaPop remains the original Jewish artwork subbrand. All 21 collections and 160 entries are retained, with original third-party attributions and license files unchanged. No schema change. To upgrade, stop v0.6, back up the entire data directory and copy it to the new installation, or point DATA_DIR at the existing directory. Keep the same demo/live configuration. Internal cookie/local-storage keys, IDs and payment SKUs are intentionally unchanged for compatibility. The former name may survive in historical user-entered content and existing database records; no such records are rewritten. The new name is provisional pending formal trademark/domain clearance. No deployment, domain registration or live payments have occurred.

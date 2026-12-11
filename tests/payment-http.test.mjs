@@ -5,48 +5,59 @@ import { once } from 'node:events';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { encode } from '../payments.mjs';
+import { createHmac } from 'node:crypto';
 
-const mockLiqPay = `
+const mockWayForPay = `
   import assert from 'node:assert/strict';
-  import { createHash } from 'node:crypto';
+  import { createHmac } from 'node:crypto';
   import { readFileSync } from 'node:fs';
   globalThis.fetch = async (url, options) => {
-    assert.equal(url, 'https://www.liqpay.ua/api/request');
+    assert.equal(url, 'https://api.wayforpay.com/api');
     assert.equal(options.method, 'POST');
     assert.equal(options.redirect, 'error');
-    const data = options.body.get('data');
-    const key = process.env.LIQPAY_PRIVATE_KEY;
-    assert.equal(options.body.get('signature'), createHash('sha3-256').update(key+data+key).digest('base64'));
-    const query = JSON.parse(Buffer.from(data, 'base64'));
-    assert.equal(query.public_key, process.env.LIQPAY_PUBLIC_KEY);
-    assert.equal(query.action, 'status');
-    assert.equal(query.version, 7);
-    const state = JSON.parse(readFileSync(process.env.TEST_LIQPAY_STATE, 'utf8'));
-    const payment = state[query.order_id];
-    if (!payment) return Response.json({result:'error', err_code:'payment_not_found'});
-    return Response.json({
-      result:'ok', public_key:query.public_key, order_id:query.order_id, ...payment,
-    });
+    assert.equal(options.headers['Content-Type'], 'application/json');
+    const query = JSON.parse(options.body);
+    const key = process.env.WAYFORPAY_MERCHANT_SECRET_KEY;
+    assert.equal(query.merchantSignature, createHmac('md5', key)
+      .update(query.merchantAccount+';'+query.orderReference).digest('hex'));
+    assert.equal(query.merchantAccount, process.env.WAYFORPAY_MERCHANT_ACCOUNT);
+    assert.equal(query.transactionType, 'CHECK_STATUS');
+    assert.equal(query.apiVersion, 1);
+    const state = JSON.parse(readFileSync(process.env.TEST_WAYFORPAY_STATE, 'utf8'));
+    const payment = state[query.orderReference];
+    return Response.json(payment || {reasonCode:1127});
   };
 `;
 
-test('LiqPay HTTP checkout, signed callbacks and authenticated status reconciliation', async () => {
+test('WayForPay HTTP checkout, signed callbacks and authenticated status reconciliation', async () => {
   const data = mkdtempSync(join(tmpdir(), 'mojiglobe-payment-'));
-  const providerState = join(data, 'liqpay.json');
+  const providerState = join(data, 'wayforpay.json');
   const responses = {};
   const env = {
     ...process.env, DATABASE_URL:'', HOST:'127.0.0.1', PORT:'0', DATA_DIR:data,
-    DEMO_MODE:'0', PAYMENT_MODE:'liqpay', SECURE_COOKIE:'1', PUBLIC_BASE_URL:'https://example.test',
-    LIQPAY_PUBLIC_KEY:'fake-merchant', LIQPAY_PRIVATE_KEY:'fake-private', TEST_LIQPAY_STATE:providerState,
+    DEMO_MODE:'0', PAYMENT_MODE:'wayforpay', SECURE_COOKIE:'1', PUBLIC_BASE_URL:'https://example.test',
+    WAYFORPAY_MERCHANT_ACCOUNT:'fake-merchant', WAYFORPAY_MERCHANT_SECRET_KEY:'fake-private',
+    TEST_WAYFORPAY_STATE:providerState,
     REQUIRE_VERIFIED_EMAIL:'0', REQUIRE_ADMIN_MFA:'0',
   };
-  const updateProvider = (id, status, patch = {}) => {
-    responses[id] = {status, amount:'429.00', currency:'UAH', payment_id:'test-'+id, ...patch};
+  const sign = fields => createHmac('md5', env.WAYFORPAY_MERCHANT_SECRET_KEY).update(fields.join(';')).digest('hex');
+  const notification = (id, transactionStatus = 'Approved', patch = {}) => {
+    const payment = {
+      merchantAccount:env.WAYFORPAY_MERCHANT_ACCOUNT, orderReference:id, transactionStatus,
+      amount:'429.00', currency:'UAH', authCode:'123456', cardPan:'44****1212', reasonCode:1100, ...patch,
+    };
+    payment.merchantSignature = sign([
+      payment.merchantAccount, payment.orderReference, payment.amount, payment.currency,
+      payment.authCode, payment.cardPan, payment.transactionStatus, payment.reasonCode,
+    ]);
+    return payment;
+  };
+  const updateProvider = (id, status, patch) => {
+    responses[id] = notification(id,status,patch);
     writeFileSync(providerState, JSON.stringify(responses));
   };
   writeFileSync(providerState, '{}');
-  const preload = 'data:text/javascript,'+encodeURIComponent(mockLiqPay);
+  const preload = 'data:text/javascript,'+encodeURIComponent(mockWayForPay);
   const child = spawn(process.execPath, ['--import', preload, 'server.mjs'], {env, stdio:['ignore','pipe','pipe']});
   const exited = once(child, 'exit');
   try {
@@ -76,25 +87,25 @@ test('LiqPay HTTP checkout, signed callbacks and authenticated status reconcilia
     const other = await register('other@example.test');
     const currentUser = async () => (await (await req('/api/me',undefined,customer)).json()).user;
     const buy = async requestId => (await (await req('/api/checkout',{sku:'plus',requestId},customer)).json());
-    const postCallback = fields => fetch(base+'/api/payments/liqpay/callback', {
-      method:'POST', headers:{Origin:'https://www.liqpay.ua'}, body:new URLSearchParams(fields),
+    const postCallback = (fields, contentType = 'application/json') => fetch(base+'/api/payments/wayforpay/callback', {
+      method:'POST', headers:{Origin:'https://secure.wayforpay.com','Content-Type':contentType}, body:JSON.stringify(fields),
     });
-    const notification = (id, status = 'success') => encode({
-      public_key:env.LIQPAY_PUBLIC_KEY, order_id:id, status,
-      amount:'429.00', currency:'UAH', payment_id:'test-'+id,
-    },env.LIQPAY_PRIVATE_KEY);
 
     const first = await buy('test-order-1234567');
     assert.equal(first.status,'pending');
     assert.equal(first.user.credits,2);
+    assert.equal(first.checkout.fields.orderReference,first.orderId);
     const returnUrl = '/payment-return?order='+first.orderId;
     const redirect = await fetch(base+returnUrl,{method:'POST',redirect:'manual'});
     assert.equal(redirect.status,303);
     assert.equal(redirect.headers.get('location'),'/?payment='+first.orderId+'#orders');
     assert.equal((await currentUser()).premium,false);
     const signed = notification(first.orderId);
-    assert.equal((await postCallback({...signed,signature:'wrong'})).status,403);
-    assert.equal((await postCallback(signed)).status,200);
+    assert.equal((await postCallback({...signed,merchantSignature:'wrong'})).status,403);
+    const acknowledgement = await postCallback(signed,'application/x-www-form-urlencoded');
+    assert.equal(acknowledgement.status,200);
+    const ack = await acknowledgement.json();
+    assert.equal(ack.signature,sign([first.orderId,'accept',ack.time]));
     assert.equal((await postCallback(signed)).status,200);
     assert.equal((await currentUser()).credits,52);
     assert.equal((await req('/api/download/african-05',undefined,customer)).status,200);
@@ -106,21 +117,21 @@ test('LiqPay HTTP checkout, signed callbacks and authenticated status reconcilia
     assert.equal((await req(check,{},other)).status,404);
     assert.equal((await (await req(check,{},customer)).json()).order.status,'pending');
     assert.equal((await currentUser()).credits,52);
-    updateProvider(second.orderId,'try_again');
+    updateProvider(second.orderId,'Declined',{reasonCode:1101});
     assert.equal((await (await req(check,{},customer)).json()).order.status,'failed');
     assert.equal((await currentUser()).credits,52);
-    updateProvider(second.orderId,'success',{order_id:first.orderId});
+    updateProvider(second.orderId,'Approved',{orderReference:first.orderId});
     assert.equal((await req(check,{},customer)).status,502);
-    updateProvider(second.orderId,'success',{amount:'430.00'});
+    updateProvider(second.orderId,'Approved',{amount:'430.00'});
     assert.equal((await req(check,{},customer)).status,409);
     assert.equal((await currentUser()).credits,52);
-    updateProvider(second.orderId,'success');
+    updateProvider(second.orderId,'Approved');
     const [checked, callback] = await Promise.all([req(check,{},customer),postCallback(notification(second.orderId))]);
     assert.equal(checked.status,200);
     assert.equal((await checked.json()).order.status,'paid');
     assert.equal(callback.status,200);
     assert.equal((await currentUser()).credits,102);
-    updateProvider(second.orderId,'processing');
+    updateProvider(second.orderId,'InProcessing',{reasonCode:1131});
     assert.equal((await (await req(check,{},customer)).json()).order.status,'paid');
 
     const adminCheck = '/api/admin/payments/'+second.orderId+'/check';
@@ -130,7 +141,7 @@ test('LiqPay HTTP checkout, signed callbacks and authenticated status reconcilia
     execFileSync(process.execPath,['tools/admin.mjs','grant',operatorEmail],{env});
     const login = await req('/api/login',{email:operatorEmail,password});
     const operator = login.headers.get('set-cookie').split(';')[0];
-    updateProvider(second.orderId,'reversed');
+    updateProvider(second.orderId,'Refunded');
     assert.equal((await (await req(adminCheck,{},operator)).json()).order.status,'review');
     assert.equal((await postCallback(notification(second.orderId))).status,200);
     assert.equal((await currentUser()).credits,102);
